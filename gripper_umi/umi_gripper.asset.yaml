@@ -1,0 +1,5 @@
+id: umi_gripper
+version: 1
+category: robot
+schema: photon.asset/v3
+model: umi_gripper.xml
