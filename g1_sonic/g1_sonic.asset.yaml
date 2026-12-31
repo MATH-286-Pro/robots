@@ -1,0 +1,5 @@
+id: g1_sonic
+version: 1
+category: robot
+schema: photon.asset/v3
+model: g1_sonic.xml
