@@ -1,0 +1,5 @@
+id: a2_vx300s
+version: 1
+category: robot
+schema: photon.asset/v3
+model: a2_vx300s.xml
