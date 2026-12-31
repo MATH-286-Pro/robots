@@ -1,0 +1,5 @@
+id: g1_29dof_with_hand
+version: 1
+category: robot
+schema: photon.asset/v3
+model: g1_29dof_with_hand.xml
