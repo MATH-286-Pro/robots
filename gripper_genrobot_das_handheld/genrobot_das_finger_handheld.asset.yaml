@@ -1,0 +1,5 @@
+id: genrobot_das_finger_handheld
+version: 1
+category: robot
+schema: photon.asset/v3
+model: genrobot_das_finger_handheld.xml
