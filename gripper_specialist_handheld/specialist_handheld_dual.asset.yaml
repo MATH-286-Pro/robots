@@ -1,0 +1,5 @@
+id: specialist_handheld_dual
+version: 1
+category: robot
+schema: photon.asset/v3
+model: specialist_handheld_dual.xml

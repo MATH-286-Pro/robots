@@ -1,0 +1,97 @@
+{
+  "camera": "Insta360 X3",
+  "firmware": "v1.0.83_build1",
+  "source_capture": "VID_20260421_210237_00_002_yaw_flick.insv",
+  "source_metadata_key": "Default.Metadata.offset_v3",
+  "calibration_type": "single_device_factory_example",
+  "projection": "MEI",
+  "distortion": "Brown-Conrady",
+  "width": 2880,
+  "height": 2880,
+  "fps": 30,
+  "calibration_frame_width": 11904,
+  "calibration_frame_height": 5952,
+  "sources": {
+    "capture_mode": "https://specialist-ai.github.io/",
+    "calibration": "https://github.com/specialist-ai/specialist/blob/da29719cdbaa366df0599984068ad4553d9cc86d/tests/fixtures/vi_ba/offset_v3_x3.json",
+    "projection": "https://github.com/specialist-ai/specialist/blob/da29719cdbaa366df0599984068ad4553d9cc86d/packages/specialist_camera/src/specialist_camera/mei.py",
+    "camera_driver": "https://github.com/specialist-ai/insta360_driver/blob/main/README.md",
+    "policy_images": "https://github.com/specialist-ai/specialist#run",
+    "simulation": "https://github.com/specialist-ai/specialist_sim#the-lenses"
+  },
+  "lenses": {
+    "front": {
+      "fx": 2238.1209677419356,
+      "fy": 2237.2161290322583,
+      "cx": 1436.4241935483872,
+      "cy": 1449.1306451612902,
+      "xi": 1.94817,
+      "k1": 0.39252487,
+      "k2": 1.23661351,
+      "k3": -3.86204076,
+      "p1": -1.075e-05,
+      "p2": -0.00215951
+    },
+    "rear": {
+      "fx": 2238.8709677419356,
+      "fy": 2239.059677419355,
+      "cx": 1441.8774193548384,
+      "cy": 1446.6096774193547,
+      "xi": 1.94817,
+      "k1": 0.39135978,
+      "k2": 1.2525574,
+      "k3": -3.91095424,
+      "p1": -0.00138846,
+      "p2": -0.00263395
+    }
+  },
+  "deployment": {
+    "camera_stream": {
+      "lens": "rear",
+      "width": 720,
+      "height": 720,
+      "fps": 30,
+      "approx_glass_to_glass_median_ms": 155,
+      "estimated_in_camera_delay_ms": [
+        120,
+        127
+      ]
+    },
+    "policy_image": {
+      "width": 360,
+      "height": 360,
+      "source": "camera_stream",
+      "downsample_factor": 2
+    }
+  },
+  "scaled_intrinsics": {
+    "720x720": {
+      "front": {
+        "fx": 559.5302419354839,
+        "fy": 559.3040322580646,
+        "cx": 359.1060483870968,
+        "cy": 362.28266129032255
+      },
+      "rear": {
+        "fx": 559.7177419354839,
+        "fy": 559.7649193548388,
+        "cx": 360.4693548387096,
+        "cy": 361.6524193548387
+      }
+    },
+    "360x360": {
+      "front": {
+        "fx": 279.76512096774195,
+        "fy": 279.6520161290323,
+        "cx": 179.5530241935484,
+        "cy": 181.14133064516128
+      },
+      "rear": {
+        "fx": 279.85887096774195,
+        "fy": 279.8824596774194,
+        "cx": 180.2346774193548,
+        "cy": 180.82620967741934
+      }
+    }
+  }
+}
