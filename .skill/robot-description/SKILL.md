@@ -1,12 +1,20 @@
 ---
 name: robot-description
-description: 在 robot_description 仓库新增、重命名或整理机器人和夹爪模型时使用，涵盖 URDF、MJCF 的命名、网格局部坐标系、夹爪 TCP 与轨迹复用、夹爪零位与开合方向、URDF 材质复用、质量与惯量检查、Isaac Lab 导入前检查和资源路径检查。
+description: 在 robot_description 仓库新增、重命名或整理机器人和夹爪模型时使用，涵盖 Photon v3 MJCF XML 与 asset.yaml、URDF 交换文件的命名、网格局部坐标系、夹爪 TCP 与轨迹复用、夹爪零位与开合方向、URDF 材质复用、质量与惯量检查、Isaac Lab 导入前检查和资源路径检查。
 ---
+
+# Photon v3 的机器人入口
+
+- 以目标工作树实际解析到的 `data/robot_description/` 为准。每份模型用同层 `<id>.asset.yaml` 和 `<id>.xml`，两者都以完整的清单 ID 命名，保留大小写。单模型和多配置机器人遵循同一规则，例如 `specialist_handheld_dual.asset.yaml` 配 `specialist_handheld_dual.xml`。同一机构优先沿用原生 MJCF。已有的跟踪坐标系直接复用，缺失的固定帧按原局部位姿补充无质量、无碰撞的 body。不要为固定帧单独生成 `_frames`。合并前检查关节和驱动差异，不将活动关节转为固定帧。确有不同功能的配置使用独立 ID。
+- 清单使用 `schema: photon.asset/v3`、`category: robot` 和 `model: <id>.xml`。指定唯一 id 和 version。MJCF 的 model 与该 id 一致。XML 用米、弧度、千克和 Z-up，文件相对模型目录。保留固定帧、驱动器、联动、传感器和关节顺序。用 body 表示固定连接，保持相机、TCP 和遥操作坐标系。惯量写入 XML。URDF 用于旧库或按需导出给 ROS，实现转换时单独报告闭环被简化的部分。
+- 用 MJCF equality/connect 等描述闭环。逐轴验证多自由度关节合并后的坐标顺序、约束数与锚点。在 MuJoCo 和 Newton 复核加载、静置、驱动与行程。闭环必须检查真实运行时的闭合误差。可用 `scripts/isaaclab31.sh -m scripts.check_mjcf_library` 和 `--device cuda:0` 进行短时检查。
+- 自碰撞优先优化几何。根据真实网格的转轴、接触面和间隙分解凸包，检查零位、全行程采样和夹持外物。禁止仅为消除穿透直接加 exclude、关闭自碰撞或屏蔽整个部件。记录近似区域、采样最小间隙和引擎修正惯量等警告。
+- 以下 URDF 规则用于旧库、迁移输入和 ROS 交换文件。统一库运行时以 MJCF 为准。
 
 # 模型命名
 
 - 使用小写蛇形命名。成对夹爪使用相同的品牌和型号前缀，手持数采端用 `_handheld`，机械臂执行端用 `_robot`。例如 `genrobot_das_finger_handheld` 和 `genrobot_das_finger_robot`，以及 `specialist_handheld` 和 `specialist_robot`。
-- 在模型目录顶层放置同名的 .urdf、.xml 和预览 .png（如有）。URDF 的 robot name 与 MJCF 的 mujoco model 均使用目录名。保留专用变体 `umi_gripper_mjcf.urdf`，其内部名称仍为 `umi_gripper`。
+- 旧库在模型目录顶层放置同名的 .urdf、.xml 和预览 .png（如有）。URDF 的 robot name 与 MJCF 的 mujoco model 均使用目录名。保留专用变体 `umi_gripper_mjcf.urdf`，其内部名称仍为 `umi_gripper`。
 - 改名时更新本地路径引用和 list.md 的本地名称，保留上游网址中的原始路径。保持 link、joint 和 mesh 标识不变。
 - 用相机挂载 link 的坐标系原点表示相机位置。第一视角相机使用 `ego_camera_tracking_link`，左腕相机使用 `l_wrist_camera_tracking_link`，右腕相机使用 `r_wrist_camera_tracking_link`。导入 Isaac Lab 等环境后，检查对应的挂载坐标系仍可按名称定位，供后续挂载相机。
 
@@ -32,6 +40,13 @@ description: 在 robot_description 仓库新增、重命名或整理机器人和
 - 对称双指使用相反的物理开合方向，两指关节量相等且非负。URDF 从动指的 mimic 设为 multiplier=1、offset=0，配套 MJCF 用同号等值约束。同步 URDF mimic、MJCF equality、控制器与复位值，检查单手、双手和网格变体。
 - 在零位、中间开度和最大开度检查指垫间距、联动和碰撞，确认零位无穿透、开度单调增大、两种模型几何一致。
 
+# ArUco 与 AprilTag 视觉定位标记
+
+- 在 MJCF 中像 Specialist 一样将定位标记建成独立白底和黑色码块网格。按原始图或实物核对字典、ID、黑框外尺寸、静区、偏心和旋转，逐侧解码，不镜像复用。标记运行时不依赖 PNG 或 UV。这条规则只适用于定位标记。
+- 仅用于重建的原始素材统一归档到资产扫描目录外的备份中，在 README.md 记录备份位置和重建方式。交付时只保留运行所需的材质与纹理。清理前逐文件核对备份内容，检查所有模型及清单的引用。保留仍在使用的贴图和共享资源，移除已归档的冗余源图及清空的纹理目录后，重新加载模型并验证渲染和标记识别。
+- 网格随对应刚体运动，黑色表面略高于白底以避免共面闪烁。按尺度选取最小可用高差，UMI 使用 0.05 mm。两层都用纯色视觉 geom，设 `group="1" mass="0" contype="0" conaffinity="0"`。不可改变碰撞、质量、惯量、关节或相机外参。
+- 在目标分辨率下渲染实际模型，检查预览、俯视、斜视和可用的机载相机。夹爪覆盖闭合、半开、全开。在可见且未遮挡的画面中用对应字典检测 ID 和有序角点，对照原图或标定投影排查左右互换、旋转、镜像与深度冲突。记录分辨率、可见范围、识别数和角点误差。仅解码源图不能作为验收结果。
+
 # URDF 材质
 
 在 robot 根节点下、第一个 link 前集中声明所有颜色和纹理。材质名用有含义的小写蛇形名称。visual 只按名称引用已有定义。
@@ -45,7 +60,7 @@ description: 在 robot_description 仓库新增、重命名或整理机器人和
 对应 visual 内使用 `<material name="dark_gray"/>`。
 
 - 在同一文件中合并 RGBA 数值完全相同的纯色，保留原始精度和透明度。不要合并近似色。遇到同名不同色时分别命名。
-- 纹理材质保留贴图路径和原有颜色。合并时同时检查纹理和 RGBA，左右 ArUco 贴图分别保留。原本无材质的 visual 保持不变。
+- 纹理材质保留贴图路径和原有颜色。合并时同时检查纹理和 RGBA，旧 URDF 仍引用的左右贴图随原模型保留，迁移为几何标记后将原模型和源图一起备份。原本无材质的 visual 保持不变。
 - 修改前后逐个比较 visual 解析后的 RGBA 和纹理，确认每个引用都能唯一解析、网格和纹理文件存在。保持几何、关节、惯量、碰撞和其他非材质数据不变。
 
 # URDF 质量与惯量
