@@ -4,6 +4,12 @@
 
 GenRobot 手持夹爪按 CAD 截面拆分为五个底座凸包和每指四个凸包。Specialist 机器人保留原生 XML 的三块底座碰撞盒和自碰撞排除配置，底座与手指仍有几何重叠。可运行 `scripts/isaaclab31.sh -m unittest tests.test_mjcf` 检查 GenRobot 行程和 Specialist 底座尺寸。Specialist 原生版保留源模型的接触配置。质量为 1e-9 kg 的固定跟踪帧使用 1e-13 kg·m² 的正对角惯量，避免 Newton 自动替换零惯量。
 
+## Boston Dynamics Spot 带臂版
+
+使用 [spot_arm/spot_arm.asset.yaml](spot_arm/spot_arm.asset.yaml) 加载机器人。模型保留浮动基座和 19 个驱动器，其中四足 12 个、机械臂 6 个、夹爪 1 个。选择 `home` 关键帧可恢复站立收臂姿态。地面和其他场景元素由使用方提供。
+
+模型来源和 BSD-3-Clause 许可见 [list.md](list.md#license-for-spot_arm)。
+
 ## 跟踪坐标系
 
 固定跟踪坐标系直接按 body 名从模型读取。G1 保留原生浮动基座与驱动器，支持相机、IMU、雷达和手掌等坐标系。Specialist 手持版在 TCP 下保留 teleop_tracking_link。VX300S 支持 vx300s/ 前缀坐标系和原生 link 名。UMI 使用原生驱动模型 `umi_gripper/umi_gripper.asset.yaml`，保留 TCP 和 gripper_gopro 相机。零位时指尖朝 +X，左指沿 +Y 张开，右指沿 −Y 张开。根部六个控制轴在零位与世界 XYZ 对齐。带被动指关节的版本已移至库外备份。Photon 遥操作使用 `specialist_handheld_dual`。OBJ 版保留各自的 TCP 和腕部相机坐标系，没有独立的 teleop_tracking_link。

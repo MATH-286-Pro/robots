@@ -1,0 +1,5 @@
+id: spot_arm
+version: 1
+category: robot
+schema: photon.asset/v3
+model: spot_arm.xml
