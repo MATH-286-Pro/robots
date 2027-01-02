@@ -1,0 +1,233 @@
+<mujoco model="xense_handheld_dual">
+  <!-- Xense master visual meshes and URDF finger axes. Estimated EL05 mass distribution and convex contacts. See README.md. -->
+  <compiler angle="radian" fusestatic="false" discardvisual="false" />
+  <asset>
+    <material name="left_silver" rgba="0.82 0.81 0.79 1" />
+    <material name="left_cover" rgba="0.65 0.7 0.71 1" />
+    <material name="left_black" rgba="0.018 0.02 0.022 1" />
+    <material name="left_yellow" rgba="0.95 0.72 0.07 1" />
+    <material name="left_lens" rgba="0.05 0.055 0.06 0.62" />
+    <mesh name="l_base_link__silver" file="meshes/left/base_link__silver.STL" />
+    <mesh name="l_base_link__cover" file="meshes/left/base_link__cover.STL" />
+    <mesh name="l_base_link__black" file="meshes/left/base_link__black.STL" />
+    <mesh name="l_base_link__yellow" file="meshes/left/base_link__yellow.STL" />
+    <mesh name="l_base_link__lens" file="meshes/left/base_link__lens.STL" />
+    <mesh name="l_link4" file="meshes/left/link4.STL" />
+    <mesh name="l_link1__cover" file="meshes/left/link1__cover.STL" />
+    <mesh name="l_link1__black" file="meshes/left/link1__black.STL" />
+    <mesh name="l_link1__silver" file="meshes/left/link1__silver.STL" />
+    <mesh name="l_link1__yellow" file="meshes/left/link1__yellow.STL" />
+    <mesh name="l_link1_silkscreen" file="meshes/left/link1_silkscreen.STL" />
+    <mesh name="l_link2__cover" file="meshes/left/link2__cover.STL" />
+    <mesh name="l_link2__black" file="meshes/left/link2__black.STL" />
+    <mesh name="l_link2__silver" file="meshes/left/link2__silver.STL" />
+    <mesh name="l_link2__yellow" file="meshes/left/link2__yellow.STL" />
+    <mesh name="l_link2_silkscreen" file="meshes/left/link2_silkscreen.STL" />
+    <mesh name="l_link3" file="meshes/left/link3.STL" />
+    <material name="right_silver" rgba="0.82 0.81 0.79 1" />
+    <material name="right_cover" rgba="0.65 0.7 0.71 1" />
+    <material name="right_black" rgba="0.018 0.02 0.022 1" />
+    <material name="right_yellow" rgba="0.95 0.72 0.07 1" />
+    <material name="right_lens" rgba="0.05 0.055 0.06 0.62" />
+    <mesh name="r_base_link__silver" file="meshes/right/base_link__silver.STL" />
+    <mesh name="r_base_link__cover" file="meshes/right/base_link__cover.STL" />
+    <mesh name="r_base_link__black" file="meshes/right/base_link__black.STL" />
+    <mesh name="r_base_link__yellow" file="meshes/right/base_link__yellow.STL" />
+    <mesh name="r_base_link__lens" file="meshes/right/base_link__lens.STL" />
+    <mesh name="r_link4" file="meshes/right/link4.STL" />
+    <mesh name="r_link1__cover" file="meshes/right/link1__cover.STL" />
+    <mesh name="r_link1__black" file="meshes/right/link1__black.STL" />
+    <mesh name="r_link1__silver" file="meshes/right/link1__silver.STL" />
+    <mesh name="r_link1__yellow" file="meshes/right/link1__yellow.STL" />
+    <mesh name="r_link1_silkscreen" file="meshes/right/link1_silkscreen.STL" />
+    <mesh name="r_link2__cover" file="meshes/right/link2__cover.STL" />
+    <mesh name="r_link2__black" file="meshes/right/link2__black.STL" />
+    <mesh name="r_link2__silver" file="meshes/right/link2__silver.STL" />
+    <mesh name="r_link2__yellow" file="meshes/right/link2__yellow.STL" />
+    <mesh name="r_link2_silkscreen" file="meshes/right/link2_silkscreen.STL" />
+    <mesh name="r_link3" file="meshes/right/link3.STL" />
+    <mesh name="left_base_palm_collision" file="meshes/left/left_base_palm_collision.stl" />
+    <mesh name="left_left_shell_collision" file="meshes/left/left_left_shell_collision.stl" />
+    <mesh name="left_left_knuckle_collision" file="meshes/left/left_left_knuckle_collision.stl" />
+    <mesh name="left_left_shaft_collision" file="meshes/left/left_left_shaft_collision.stl" />
+    <mesh name="left_right_shell_collision" file="meshes/left/left_right_shell_collision.stl" />
+    <mesh name="left_right_knuckle_collision" file="meshes/left/left_right_knuckle_collision.stl" />
+    <mesh name="left_right_shaft_collision" file="meshes/left/left_right_shaft_collision.stl" />
+    <mesh name="right_base_palm_collision" file="meshes/right/right_base_palm_collision.stl" />
+    <mesh name="right_left_shell_collision" file="meshes/right/right_left_shell_collision.stl" />
+    <mesh name="right_left_knuckle_collision" file="meshes/right/right_left_knuckle_collision.stl" />
+    <mesh name="right_left_shaft_collision" file="meshes/right/right_left_shaft_collision.stl" />
+    <mesh name="right_right_shell_collision" file="meshes/right/right_right_shell_collision.stl" />
+    <mesh name="right_right_knuckle_collision" file="meshes/right/right_right_knuckle_collision.stl" />
+    <mesh name="right_right_shaft_collision" file="meshes/right/right_right_shaft_collision.stl" />
+    <mesh name="left_left_pad_collision" file="meshes/left/left_left_pad_collision.stl" />
+    <mesh name="left_right_pad_collision" file="meshes/left/left_right_pad_collision.stl" />
+    <mesh name="right_left_pad_collision" file="meshes/right/right_left_pad_collision.stl" />
+    <mesh name="right_right_pad_collision" file="meshes/right/right_right_pad_collision.stl" />
+  </asset>
+  <custom>
+    <numeric name="l_master_opening_limit" data="0.5047492196767601" />
+    <numeric name="l_master_finger_signs" data="1 -1" />
+    <numeric name="l_master_finger_axis" data="1 0 0" />
+    <numeric name="r_master_opening_limit" data="0.5047492196767601" />
+    <numeric name="r_master_finger_signs" data="1 -1" />
+    <numeric name="r_master_finger_axis" data="1 0 0" />
+  </custom>
+  <worldbody>
+    <body name="base_link">
+      <body name="l_lin_x_link" pos="0 .2 .3">
+        <inertial pos="0 0 0" mass=".001" diaginertia="1e-9 1e-9 1e-9" />
+        <joint name="l_lin_x" type="slide" axis="1 0 0" range="-1 1" actuatorfrcrange="-100 100" />
+        <body name="l_lin_y_link" pos="0 0 0">
+          <inertial pos="0 0 0" mass=".001" diaginertia="1e-9 1e-9 1e-9" />
+          <joint name="l_lin_y" type="slide" axis="0 1 0" range="-1 1" actuatorfrcrange="-100 100" />
+          <body name="l_lin_z_link" pos="0 0 0">
+            <inertial pos="0 0 0" mass=".001" diaginertia="1e-9 1e-9 1e-9" />
+            <joint name="l_lin_z" type="slide" axis="0 0 1" range="-1 1" actuatorfrcrange="-100 100" />
+            <body name="l_base" pos="0 0 0" quat="0.7071067811865475 0 0.7071067811865475 0">
+              <inertial pos="0.00055404 -0.0011065 0.03389788000000001" mass="0.1307390300230947" fullinertia="0.0001420631096949 0.0001084291690965 0.0001102604011877 4.316285185159e-07 8.749049972132e-06 -1.556033822726e-06" />
+              <joint name="l_ball" type="ball" armature=".002" />
+              <geom name="left_body_visual_silver" type="mesh" mesh="l_base_link__silver" material="left_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024785" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="left_body_visual_cover" type="mesh" mesh="l_base_link__cover" material="left_cover" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024785" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="left_body_visual_black" type="mesh" mesh="l_base_link__black" material="left_black" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024785" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="left_body_visual_yellow" type="mesh" mesh="l_base_link__yellow" material="left_yellow" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024785" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="left_body_visual_lens" type="mesh" mesh="l_base_link__lens" material="left_lens" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024785" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="left_body_aux_visual" type="mesh" mesh="l_link4" material="left_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0.0364999715519367 0 0.189421788170065" quat="0.5000000000000001 0.5 -0.4999999999999999 -0.5" />
+              <body name="l_tracking_link_tcp" pos="0.036575 0 0.1894217" quat="0.7071067811865476 0 -0.7071067811865476 0">
+                <body name="l_tracking_link_teleop" pos="-0.1 0 -0.01" />
+              </body>
+              <body name="l_tracking_link_camera0" pos="-0.02285 0 0.0727" quat="0.7071067811865476 0 -0.7071067811865476 0" />
+              <body name="l_right_finger" pos="0.01464997155193993 -0.0199448287448794 0.0369999972236626" quat="1 0 0 0">
+                <inertial pos="0.0140399882 0.003278948264701973 0.04829841241419621" mass="0.11963048498845268" fullinertia="0.0002617360048411 0.0002750736910738 3.24546089419e-05 -1.138950916562e-06 -5.611215785675e-05 -6.75547162767e-06" />
+                <joint name="l_right_finger" type="hinge" axis="1 0 0" range="0 0.5047492196767601" damping="0.08" frictionloss="0.01" armature="0.002" />
+                <geom name="left_right_link_visual_cover" type="mesh" mesh="l_link1__cover" material="left_cover" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_right_link_visual_black" type="mesh" mesh="l_link1__black" material="left_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_right_link_visual_silver" type="mesh" mesh="l_link1__silver" material="left_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_right_link_visual_yellow" type="mesh" mesh="l_link1__yellow" material="left_yellow" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_right_link_visual_print" type="mesh" mesh="l_link1_silkscreen" material="left_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_right_shell_collision" type="mesh" mesh="left_right_shell_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="left_right_knuckle_collision" type="mesh" mesh="left_right_knuckle_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="left_right_shaft_collision" type="mesh" mesh="left_right_shaft_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="left_right_pad_collision" type="mesh" mesh="left_right_pad_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+              </body>
+              <body name="l_left_finger" pos="0.01465 0.019955 0.037" quat="1 0 0 0">
+                <inertial pos="0.0140949482 -0.00330133312635219 0.04838757908594267" mass="0.11963048498845268" fullinertia="0.0002619331462737 0.0002753283014232 3.240986630311e-05 1.114992878015e-06 -5.620133608805e-05 6.591536288138e-06" />
+                <joint name="l_left_finger" type="hinge" axis="-1 0 0" range="0 0.5047492196767601" damping="0.08" frictionloss="0.01" armature="0.002" />
+                <geom name="left_left_link_visual_cover" type="mesh" mesh="l_link2__cover" material="left_cover" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_left_link_visual_black" type="mesh" mesh="l_link2__black" material="left_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_left_link_visual_silver" type="mesh" mesh="l_link2__silver" material="left_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_left_link_visual_yellow" type="mesh" mesh="l_link2__yellow" material="left_yellow" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_left_link_visual_print" type="mesh" mesh="l_link2_silkscreen" material="left_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="left_left_shell_collision" type="mesh" mesh="left_left_shell_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="left_left_knuckle_collision" type="mesh" mesh="left_left_knuckle_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="left_left_shaft_collision" type="mesh" mesh="left_left_shaft_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="left_left_pad_collision" type="mesh" mesh="left_left_pad_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+              </body>
+              <body name="left_tracker_link" pos="-0.035075794 -0.029203296 0.010155299" quat="0.5493153547491009 -0.2275270040108961 0.7428349893910979 -0.3077016119863897">
+                <geom name="left_tracker_link_visual" type="mesh" mesh="l_link3" material="left_silver" mass="0" contype="0" conaffinity="0" group="1" pos="-0.007274248073586478 0.001169995221567317 0.0009315197694553107" quat="0.7099829290085176 -0.7017593644331703 -0.0528422143668512 0.02580184736887966" />
+              </body>
+              <body name="left_eef_link" pos="0.036575 0 0.1894217" quat="1 0 0 0">
+                <site name="l_tcp" pos="0 0 0" size="0.004" type="sphere" rgba="1 0.35 0 0.8" group="3" />
+              </body>
+              <body name="left_camera_link" pos="-0.02285 0 0.047" quat="1 0 0 0">
+                <body name="left_camera_optical_link" pos="0 0 0.0257" quat="0.7071067811865476 0 0 -0.7071067811865475" />
+              </body>
+              <body name="left_follower_link" pos="0 0 -0.0115" quat="1 0 0 0" />
+              <body name="left_imu_link" pos="-0.0014 0.0299 0.0285" quat="1 0 0 0" />
+              <geom name="left_base_palm_collision" type="mesh" mesh="left_base_palm_collision" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+              <geom name="left_base_lens_collision" type="sphere" pos="-0.02285 0 0.0560823529" size="0.0166176471" mass="0" rgba="0 0 0 0" contype="2" conaffinity="5" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="r_lin_x_link" pos="0 -.2 .3">
+        <inertial pos="0 0 0" mass=".001" diaginertia="1e-9 1e-9 1e-9" />
+        <joint name="r_lin_x" type="slide" axis="1 0 0" range="-1 1" actuatorfrcrange="-100 100" />
+        <body name="r_lin_y_link" pos="0 0 0">
+          <inertial pos="0 0 0" mass=".001" diaginertia="1e-9 1e-9 1e-9" />
+          <joint name="r_lin_y" type="slide" axis="0 1 0" range="-1 1" actuatorfrcrange="-100 100" />
+          <body name="r_lin_z_link" pos="0 0 0">
+            <inertial pos="0 0 0" mass=".001" diaginertia="1e-9 1e-9 1e-9" />
+            <joint name="r_lin_z" type="slide" axis="0 0 1" range="-1 1" actuatorfrcrange="-100 100" />
+            <body name="r_base" pos="0 0 0" quat="0.7071067811865475 0 0.7071067811865475 0">
+              <inertial pos="0.00055404 -0.0011065 0.03389788000000001" mass="0.1307390300230947" fullinertia="0.0001420631096949 0.0001084291690965 0.0001102604011877 4.316285185159e-07 8.749049972132e-06 -1.556033822726e-06" />
+              <joint name="r_ball" type="ball" armature=".002" />
+              <geom name="right_body_visual_silver" type="mesh" mesh="r_base_link__silver" material="right_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024779" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="right_body_visual_cover" type="mesh" mesh="r_base_link__cover" material="right_cover" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024779" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="right_body_visual_black" type="mesh" mesh="r_base_link__black" material="right_black" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024779" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="right_body_visual_yellow" type="mesh" mesh="r_base_link__yellow" material="right_yellow" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024779" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="right_body_visual_lens" type="mesh" mesh="r_base_link__lens" material="right_lens" mass="0" contype="0" conaffinity="0" group="1" pos="0.02065 0 0.024779" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <geom name="right_body_aux_visual" type="mesh" mesh="r_link4" material="right_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0.03664997155194 0 0.189422038155223" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+              <body name="r_tracking_link_tcp" pos="0.036575 0 0.1894217" quat="0.7071067811865476 0 -0.7071067811865476 0">
+                <body name="r_tracking_link_teleop" pos="-0.1 0 -0.01" />
+              </body>
+              <body name="r_tracking_link_camera0" pos="-0.02285 0 0.0727" quat="0.7071067811865476 0 -0.7071067811865476 0" />
+              <body name="r_right_finger" pos="0.01465 -0.019955 0.037" quat="1 0 0 0">
+                <inertial pos="0.0140399882 0.003278948264701973 0.04829841241419621" mass="0.11963048498845268" fullinertia="0.0002617360048411 0.0002750736910738 3.24546089419e-05 -1.138950916562e-06 -5.611215785675e-05 -6.75547162767e-06" />
+                <joint name="r_right_finger" type="hinge" axis="1 0 0" range="0 0.5047492196767601" damping="0.08" frictionloss="0.01" armature="0.002" />
+                <geom name="right_right_link_visual_cover" type="mesh" mesh="r_link1__cover" material="right_cover" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_right_link_visual_black" type="mesh" mesh="r_link1__black" material="right_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_right_link_visual_silver" type="mesh" mesh="r_link1__silver" material="right_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_right_link_visual_yellow" type="mesh" mesh="r_link1__yellow" material="right_yellow" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_right_link_visual_print" type="mesh" mesh="r_link1_silkscreen" material="right_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_right_shell_collision" type="mesh" mesh="right_right_shell_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="right_right_knuckle_collision" type="mesh" mesh="right_right_knuckle_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="right_right_shaft_collision" type="mesh" mesh="right_right_shaft_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="right_right_pad_collision" type="mesh" mesh="right_right_pad_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+              </body>
+              <body name="r_left_finger" pos="0.01465 0.019945 0.037" quat="1 0 0 0">
+                <inertial pos="0.0140949482 -0.00330133312635219 0.04838757908594267" mass="0.11963048498845268" fullinertia="0.0002619331462737 0.0002753283014232 3.240986630311e-05 1.114992878015e-06 -5.620133608805e-05 6.591536288138e-06" />
+                <joint name="r_left_finger" type="hinge" axis="-1 0 0" range="0 0.5047492196767601" damping="0.08" frictionloss="0.01" armature="0.002" />
+                <geom name="right_left_link_visual_cover" type="mesh" mesh="r_link2__cover" material="right_cover" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_left_link_visual_black" type="mesh" mesh="r_link2__black" material="right_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_left_link_visual_silver" type="mesh" mesh="r_link2__silver" material="right_silver" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_left_link_visual_yellow" type="mesh" mesh="r_link2__yellow" material="right_yellow" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_left_link_visual_print" type="mesh" mesh="r_link2_silkscreen" material="right_black" mass="0" contype="0" conaffinity="0" group="1" pos="0 0 0" quat="0.7071067811865476 0 -0.7071067811865475 0" />
+                <geom name="right_left_shell_collision" type="mesh" mesh="right_left_shell_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="right_left_knuckle_collision" type="mesh" mesh="right_left_knuckle_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="right_left_shaft_collision" type="mesh" mesh="right_left_shaft_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+                <geom name="right_left_pad_collision" type="mesh" mesh="right_left_pad_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+              </body>
+              <body name="right_tracker_link" pos="-0.035075794 0.029203296 0.010155299" quat="0.5493153547491009 0.2275270040108961 0.7428349893910979 0.3077016119863897">
+                <geom name="right_tracker_link_visual" type="mesh" mesh="r_link3" material="right_silver" mass="0" contype="0" conaffinity="0" group="1" pos="-0.006165836663939894 -0.001503740622540776 0.0005097352814826782" quat="0.4879513638214258 -0.4779509811368988 -0.5073932841152593 0.5253745153790943" />
+              </body>
+              <body name="right_eef_link" pos="0.036575 0 0.1894217" quat="1 0 0 0">
+                <site name="r_tcp" pos="0 0 0" size="0.004" type="sphere" rgba="1 0.35 0 0.8" group="3" />
+              </body>
+              <body name="right_camera_link" pos="-0.02285 0 0.047" quat="1 0 0 0">
+                <body name="right_camera_optical_link" pos="0 0 0.0257" quat="0.7071067811865476 0 0 -0.7071067811865475" />
+              </body>
+              <body name="right_follower_link" pos="0 0 -0.0115" quat="1 0 0 0" />
+              <body name="right_imu_link" pos="-0.0014 0.0299 0.0285" quat="1 0 0 0" />
+              <geom name="right_base_palm_collision" type="mesh" mesh="right_base_palm_collision" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+              <geom name="right_base_lens_collision" type="sphere" pos="-0.02285 0 0.0560823529" size="0.0166176471" mass="0" rgba="0 0 0 0" contype="4" conaffinity="3" condim="4" friction="1.4 .002 .0001" solref=".003 1" />
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint name="l_follows_right" joint1="l_left_finger" joint2="l_right_finger" polycoef="0 1 0 0 0" solref="0.002 1" />
+    <joint name="r_follows_right" joint1="r_left_finger" joint2="r_right_finger" polycoef="0 1 0 0 0" solref="0.002 1" />
+  </equality>
+  <actuator>
+    <position name="l_lin_x" joint="l_lin_x" kp="4000" kv="80" ctrlrange="-1 1" forcerange="-100 100" />
+    <position name="l_lin_y" joint="l_lin_y" kp="4000" kv="80" ctrlrange="-1 1" forcerange="-100 100" />
+    <position name="l_lin_z" joint="l_lin_z" kp="4000" kv="80" ctrlrange="-1 1" forcerange="-100 100" />
+    <position name="l_rot_x" joint="l_ball" gear="0 0 1 0 0 0" kp="36" kv=".72" ctrlrange="-3.14159 3.14159" forcerange="-10 10" />
+    <position name="l_rot_y" joint="l_ball" gear="0 1 0 0 0 0" kp="36" kv=".72" ctrlrange="-3.14159 3.14159" forcerange="-10 10" />
+    <position name="l_rot_z" joint="l_ball" gear="-1 0 0 0 0 0" kp="36" kv=".72" ctrlrange="-3.14159 3.14159" forcerange="-10 10" />
+    <position name="l_grip" joint="l_right_finger" ctrllimited="true" ctrlrange="0 0.5047492196767601" forcelimited="true" kp="40" kv="2" forcerange="-1 1" />
+    <position name="r_lin_x" joint="r_lin_x" kp="4000" kv="80" ctrlrange="-1 1" forcerange="-100 100" />
+    <position name="r_lin_y" joint="r_lin_y" kp="4000" kv="80" ctrlrange="-1 1" forcerange="-100 100" />
+    <position name="r_lin_z" joint="r_lin_z" kp="4000" kv="80" ctrlrange="-1 1" forcerange="-100 100" />
+    <position name="r_rot_x" joint="r_ball" gear="0 0 1 0 0 0" kp="36" kv=".72" ctrlrange="-3.14159 3.14159" forcerange="-10 10" />
+    <position name="r_rot_y" joint="r_ball" gear="0 1 0 0 0 0" kp="36" kv=".72" ctrlrange="-3.14159 3.14159" forcerange="-10 10" />
+    <position name="r_rot_z" joint="r_ball" gear="-1 0 0 0 0 0" kp="36" kv=".72" ctrlrange="-3.14159 3.14159" forcerange="-10 10" />
+    <position name="r_grip" joint="r_right_finger" ctrllimited="true" ctrlrange="0 0.5047492196767601" forcelimited="true" kp="40" kv="2" forcerange="-1 1" />
+  </actuator>
+  <keyframe>
+    <key name="open" qpos="0 0 0 1 0 0 0 0.5047492196768 0.5047492196768 0 0 0 1 0 0 0 0.5047492196768 0.5047492196768" ctrl="0 0 0 0 0 0 0.5047492196768 0 0 0 0 0 0 0.5047492196768" />
+  </keyframe>
+</mujoco>
