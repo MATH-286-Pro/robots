@@ -54,123 +54,125 @@
     <mesh name="apriltag_2005" content_type="model/stl" file="meshes/apriltag_2005.stl" />
   </asset>
   <worldbody>
-    <body name="l_lin_x_link" pos="0 0.2 0.3">
-      <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-      <joint name="l_lin_x" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="1 0 0" />
-      <body name="l_lin_y_link">
+    <body name="base_link">
+      <body name="l_lin_x_link" pos="0 0.2 0.3">
         <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-        <joint name="l_lin_y" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="0 1 0" />
-        <body name="l_lin_z_link">
+        <joint name="l_lin_x" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="1 0 0" />
+        <body name="l_lin_y_link">
           <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-          <joint name="l_lin_z" type="slide" range="-1 1" actuatorfrcrange="-100 100" />
-          <body name="l_rot_x_link">
+          <joint name="l_lin_y" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="0 1 0" />
+          <body name="l_lin_z_link">
             <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-            <joint name="l_rot_x" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="1 0 0" />
-            <body name="l_rot_y_link">
+            <joint name="l_lin_z" type="slide" range="-1 1" actuatorfrcrange="-100 100" />
+            <body name="l_rot_x_link">
               <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-              <joint name="l_rot_y" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="0 1 0" />
-              <body name="l_base">
-                <inertial pos="-0.0190715 -0.000146946 -0.022729" quat="0.00293517 0.485572 0.0127805 0.874098" mass="0.108801" diaginertia="6.43481e-05 5.37744e-05 3.49106e-05" />
-                <joint name="l_rot_z" range="-3.14159 3.14159" actuatorfrcrange="-10 10" />
-                <geom pos="-0.018 -0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
-                <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_top_handheld" />
-                <geom pos="-0.018 -0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                <geom size="0.014 0.01925 0.025" pos="-0.005 0 -0.014" quat="0.499998 0.5 0.5 -0.500002" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.008325 0.025 0.014265" pos="0.00095 0 -0.02416" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.02308 0.02501 0.014265" pos="-0.03091 0 -0.02005" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.007915 0.025005 0.014265" pos="-0.05252 0 -0.04406" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.011375 0.023 0.05675" pos="-0.0374 0 0.00794" quat="1.30664e-06 0.984808 2.30396e-07 -0.173648" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.01581" pos="-0.02499 0 0.04202" quat="0.707105 0 0 -0.707108" rgba="0.603922 0.647059 0.686275 1" />
-                <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_bottom_handheld" />
-                <geom pos="-0.018 0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                <geom pos="-0.018 0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
-                <body name="l_base_tag">
-                  <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
-                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2000" />
-                </body>
-                <body name="l_tracking_link_tcp" pos="0.109391 0 -0.018">
-                  <inertial pos="0 0 0" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" />
-                  <body name="l_tracking_link_teleop" pos="-0.1 0 -0.01">
+              <joint name="l_rot_x" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="1 0 0" />
+              <body name="l_rot_y_link">
+                <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                <joint name="l_rot_y" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="0 1 0" />
+                <body name="l_base">
+                  <inertial pos="-0.0190715 -0.000146946 -0.022729" quat="0.00293517 0.485572 0.0127805 0.874098" mass="0.108801" diaginertia="6.43481e-05 5.37744e-05 3.49106e-05" />
+                  <joint name="l_rot_z" range="-3.14159 3.14159" actuatorfrcrange="-10 10" />
+                  <geom pos="-0.018 -0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
+                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_top_handheld" />
+                  <geom pos="-0.018 -0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                  <geom size="0.014 0.01925 0.025" pos="-0.005 0 -0.014" quat="0.499998 0.5 0.5 -0.500002" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.008325 0.025 0.014265" pos="0.00095 0 -0.02416" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.02308 0.02501 0.014265" pos="-0.03091 0 -0.02005" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.007915 0.025005 0.014265" pos="-0.05252 0 -0.04406" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.011375 0.023 0.05675" pos="-0.0374 0 0.00794" quat="1.30664e-06 0.984808 2.30396e-07 -0.173648" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.01581" pos="-0.02499 0 0.04202" quat="0.707105 0 0 -0.707108" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_bottom_handheld" />
+                  <geom pos="-0.018 0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                  <geom pos="-0.018 0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
+                  <body name="l_base_tag">
+                    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
+                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2000" />
+                  </body>
+                  <body name="l_tracking_link_tcp" pos="0.109391 0 -0.018">
                     <inertial pos="0 0 0" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" />
+                    <body name="l_tracking_link_teleop" pos="-0.1 0 -0.01">
+                      <inertial pos="0 0 0" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" />
+                    </body>
                   </body>
-                </body>
-                <body name="l_camera" pos="-0.025 0 0.042" quat="0.984808 0 0.173648 0">
-                  <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                  <body name="l_tracking_link_camera0" pos="0.010 0 0" quat="1 0 0 0" />
-                </body>
-                <body name="l_insta_360_x3" pos="-0.0568079 0 -0.0453914" quat="0.984808 0 0.173648 0">
-                  <inertial pos="0.000525667 -0.000152311 0.0574106" quat="0.999996 -0.000818547 -0.00276958 0.000453984" mass="0.138" diaginertia="0.000168046 0.00015128 2.70134e-05" />
-                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_screen" />
-                  <geom pos="0 0 -2.77556e-16" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_lens" />
-                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.34902 0.34902 0.34902 1" density="0" mesh="x3_body" />
-                </body>
-                <body name="l_left_finger" pos="0 0.0125 -0.008" quat="0.997124 0 0 -0.0757857">
-                  <inertial pos="0.0357084 0.0143746 -0.00937997" quat="-0.072019 0.729593 -0.0814526 0.675184" mass="0.0362265" diaginertia="3.1619e-05 3.08228e-05 5.01364e-06" />
-                  <joint name="l_left_finger" range="0 0.849849" actuatorfrcrange="-3 3" />
-                  <geom pos="0.062 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="left_tip" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00000" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00001" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00002" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00003" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00004" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00005" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00006" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00007" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00008" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00009" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00010" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00011" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00012" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00013" />
-                  <geom size="0.020575 0.0131 0.00489" pos="0.00247 0.013575 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.01348 0.02721 0.00489" pos="0.04279 0.02102 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.0035 0.02021 0.0075" pos="0.04645 0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="left_finger_handheld" />
-                  <geom pos="0.032 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="left_tip_grip_tape" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="left_nail" />
-                  <geom pos="0.032 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <geom pos="0.062 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <body name="l_left_finger_tag" pos="0.04 0.0225 0">
+                  <body name="l_camera" pos="-0.025 0 0.042" quat="0.984808 0 0.173648 0">
                     <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2001" />
+                    <body name="l_tracking_link_camera0" pos="0.010 0 0" quat="1 0 0 0" />
                   </body>
-                </body>
-                <body name="l_right_finger" pos="0 -0.0125 -0.008" quat="0.997124 0 0 0.0757857">
-                  <inertial pos="0.0357756 -0.0144186 -0.0093882" quat="0.0756997 0.728903 0.0870547 0.674827" mass="0.0361589" diaginertia="3.14922e-05 3.07274e-05 4.97482e-06" />
-                  <joint name="l_right_finger" range="0 0.849849" actuatorfrcrange="-3 3" frictionloss="0.02" axis="0 0 -1" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="right_nail" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="right_tip" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00000" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00001" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00002" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00003" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00004" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00005" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00006" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00007" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00008" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00009" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00010" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00011" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00012" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00013" />
-                  <geom size="0.02057 0.01308 0.00489" pos="0.00258 -0.01357 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.01331 0.02717 0.00489" pos="0.04283 -0.02119 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.0035 0.02021 0.0075" pos="0.04645 -0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="right_finger_handheld" />
-                  <geom pos="0.032 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <geom pos="0.062 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <geom pos="0.032 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0.062 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="right_tip_grip_tape" />
-                  <body name="l_right_finger_tag" pos="0.04 -0.0225 0">
-                    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2002" />
+                  <body name="l_insta_360_x3" pos="-0.0568079 0 -0.0453914" quat="0.984808 0 0.173648 0">
+                    <inertial pos="0.000525667 -0.000152311 0.0574106" quat="0.999996 -0.000818547 -0.00276958 0.000453984" mass="0.138" diaginertia="0.000168046 0.00015128 2.70134e-05" />
+                    <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_screen" />
+                    <geom pos="0 0 -2.77556e-16" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_lens" />
+                    <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.34902 0.34902 0.34902 1" density="0" mesh="x3_body" />
+                  </body>
+                  <body name="l_left_finger" pos="0 0.0125 -0.008" quat="0.997124 0 0 -0.0757857">
+                    <inertial pos="0.0357084 0.0143746 -0.00937997" quat="-0.072019 0.729593 -0.0814526 0.675184" mass="0.0362265" diaginertia="3.1619e-05 3.08228e-05 5.01364e-06" />
+                    <joint name="l_left_finger" range="0 0.849849" actuatorfrcrange="-3 3" />
+                    <geom pos="0.062 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="left_tip" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00000" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00001" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00002" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00003" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00004" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00005" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00006" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00007" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00008" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00009" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00010" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00011" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00012" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00013" />
+                    <geom size="0.020575 0.0131 0.00489" pos="0.00247 0.013575 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.01348 0.02721 0.00489" pos="0.04279 0.02102 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.0035 0.02021 0.0075" pos="0.04645 0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="left_finger_handheld" />
+                    <geom pos="0.032 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="left_tip_grip_tape" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="left_nail" />
+                    <geom pos="0.032 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <geom pos="0.062 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <body name="l_left_finger_tag" pos="0.04 0.0225 0">
+                      <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2001" />
+                    </body>
+                  </body>
+                  <body name="l_right_finger" pos="0 -0.0125 -0.008" quat="0.997124 0 0 0.0757857">
+                    <inertial pos="0.0357756 -0.0144186 -0.0093882" quat="0.0756997 0.728903 0.0870547 0.674827" mass="0.0361589" diaginertia="3.14922e-05 3.07274e-05 4.97482e-06" />
+                    <joint name="l_right_finger" range="0 0.849849" actuatorfrcrange="-3 3" frictionloss="0.02" axis="0 0 -1" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="right_nail" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="right_tip" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00000" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00001" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00002" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00003" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00004" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00005" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00006" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00007" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00008" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00009" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00010" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00011" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00012" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00013" />
+                    <geom size="0.02057 0.01308 0.00489" pos="0.00258 -0.01357 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.01331 0.02717 0.00489" pos="0.04283 -0.02119 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.0035 0.02021 0.0075" pos="0.04645 -0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="right_finger_handheld" />
+                    <geom pos="0.032 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <geom pos="0.062 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <geom pos="0.032 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0.062 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="right_tip_grip_tape" />
+                    <body name="l_right_finger_tag" pos="0.04 -0.0225 0">
+                      <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2002" />
+                    </body>
                   </body>
                 </body>
               </body>
@@ -178,124 +180,124 @@
           </body>
         </body>
       </body>
-    </body>
-    <body name="r_lin_x_link" pos="0 -0.2 0.3">
-      <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-      <joint name="r_lin_x" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="1 0 0" />
-      <body name="r_lin_y_link">
+      <body name="r_lin_x_link" pos="0 -0.2 0.3">
         <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-        <joint name="r_lin_y" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="0 1 0" />
-        <body name="r_lin_z_link">
+        <joint name="r_lin_x" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="1 0 0" />
+        <body name="r_lin_y_link">
           <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-          <joint name="r_lin_z" type="slide" range="-1 1" actuatorfrcrange="-100 100" />
-          <body name="r_rot_x_link">
+          <joint name="r_lin_y" type="slide" range="-1 1" actuatorfrcrange="-100 100" axis="0 1 0" />
+          <body name="r_lin_z_link">
             <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-            <joint name="r_rot_x" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="1 0 0" />
-            <body name="r_rot_y_link">
+            <joint name="r_lin_z" type="slide" range="-1 1" actuatorfrcrange="-100 100" />
+            <body name="r_rot_x_link">
               <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-              <joint name="r_rot_y" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="0 1 0" />
-              <body name="r_base">
-                <inertial pos="-0.0190715 -0.000146946 -0.022729" quat="0.00293517 0.485572 0.0127805 0.874098" mass="0.108801" diaginertia="6.43481e-05 5.37744e-05 3.49106e-05" />
-                <joint name="r_rot_z" range="-3.14159 3.14159" actuatorfrcrange="-10 10" />
-                <geom pos="-0.018 -0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
-                <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_top_handheld" />
-                <geom pos="-0.018 -0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                <geom size="0.014 0.01925 0.025" pos="-0.005 0 -0.014" quat="0.499998 0.5 0.5 -0.500002" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.008325 0.025 0.014265" pos="0.00095 0 -0.02416" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.02308 0.02501 0.014265" pos="-0.03091 0 -0.02005" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.007915 0.025005 0.014265" pos="-0.05252 0 -0.04406" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.011375 0.023 0.05675" pos="-0.0374 0 0.00794" quat="1.30664e-06 0.984808 2.30396e-07 -0.173648" type="box" rgba="0.603922 0.647059 0.686275 1" />
-                <geom size="0.01581" pos="-0.02499 0 0.04202" quat="0.707105 0 0 -0.707108" rgba="0.603922 0.647059 0.686275 1" />
-                <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_bottom_handheld" />
-                <geom pos="-0.018 0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                <geom pos="-0.018 0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
-                <body name="r_base_tag">
-                  <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
-                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2003" />
-                </body>
-                <body name="r_tracking_link_tcp" pos="0.109391 0 -0.018">
-                  <inertial pos="0 0 0" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" />
-                  <body name="r_tracking_link_teleop" pos="-0.1 0 -0.01">
+              <joint name="r_rot_x" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="1 0 0" />
+              <body name="r_rot_y_link">
+                <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                <joint name="r_rot_y" range="-3.14159 3.14159" actuatorfrcrange="-10 10" axis="0 1 0" />
+                <body name="r_base">
+                  <inertial pos="-0.0190715 -0.000146946 -0.022729" quat="0.00293517 0.485572 0.0127805 0.874098" mass="0.108801" diaginertia="6.43481e-05 5.37744e-05 3.49106e-05" />
+                  <joint name="r_rot_z" range="-3.14159 3.14159" actuatorfrcrange="-10 10" />
+                  <geom pos="-0.018 -0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
+                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_top_handheld" />
+                  <geom pos="-0.018 -0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                  <geom size="0.014 0.01925 0.025" pos="-0.005 0 -0.014" quat="0.499998 0.5 0.5 -0.500002" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.008325 0.025 0.014265" pos="0.00095 0 -0.02416" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.02308 0.02501 0.014265" pos="-0.03091 0 -0.02005" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.007915 0.025005 0.014265" pos="-0.05252 0 -0.04406" quat="0.00019373 0.819201 -0.000192433 -0.573507" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.011375 0.023 0.05675" pos="-0.0374 0 0.00794" quat="1.30664e-06 0.984808 2.30396e-07 -0.173648" type="box" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom size="0.01581" pos="-0.02499 0 0.04202" quat="0.707105 0 0 -0.707108" rgba="0.603922 0.647059 0.686275 1" />
+                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="base_bottom_handheld" />
+                  <geom pos="-0.018 0.0125 -0.0252" quat="1.7604e-12 1.32679e-06 1 1.32679e-06" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                  <geom pos="-0.018 0.0125 0" quat="1.32679e-06 0 0 1" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_head_cap_screw_m3x0_50_x_25" />
+                  <body name="r_base_tag">
+                    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
+                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2003" />
+                  </body>
+                  <body name="r_tracking_link_tcp" pos="0.109391 0 -0.018">
                     <inertial pos="0 0 0" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" />
+                    <body name="r_tracking_link_teleop" pos="-0.1 0 -0.01">
+                      <inertial pos="0 0 0" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" />
+                    </body>
                   </body>
-                </body>
-                <body name="r_camera" pos="-0.025 0 0.042" quat="0.984808 0 0.173648 0">
-                  <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                  <body name="r_tracking_link_camera0" pos="0.010 0 0" quat="1 0 0 0" />
-                </body>
-                <body name="r_insta_360_x3" pos="-0.0568079 0 -0.0453914" quat="0.984808 0 0.173648 0">
-                  <inertial pos="0.000525667 -0.000152311 0.0574106" quat="0.999996 -0.000818547 -0.00276958 0.000453984" mass="0.138" diaginertia="0.000168046 0.00015128 2.70134e-05" />
-                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_screen" />
-                  <geom pos="0 0 -2.77556e-16" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_lens" />
-                  <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.34902 0.34902 0.34902 1" density="0" mesh="x3_body" />
-                </body>
-                <body name="r_left_finger" pos="0 0.0125 -0.008" quat="0.997124 0 0 -0.0757857">
-                  <inertial pos="0.0357084 0.0143746 -0.00937997" quat="-0.072019 0.729593 -0.0814526 0.675184" mass="0.0362265" diaginertia="3.1619e-05 3.08228e-05 5.01364e-06" />
-                  <joint name="r_left_finger" range="0 0.849849" actuatorfrcrange="-3 3" />
-                  <geom pos="0.062 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="left_tip" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00000" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00001" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00002" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00003" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00004" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00005" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00006" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00007" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00008" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00009" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00010" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00011" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00012" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00013" />
-                  <geom size="0.020575 0.0131 0.00489" pos="0.00247 0.013575 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.01348 0.02721 0.00489" pos="0.04279 0.02102 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.0035 0.02021 0.0075" pos="0.04645 0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="left_finger_handheld" />
-                  <geom pos="0.032 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="left_tip_grip_tape" />
-                  <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="left_nail" />
-                  <geom pos="0.032 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <geom pos="0.062 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <body name="r_left_finger_tag" pos="0.04 0.0225 0">
+                  <body name="r_camera" pos="-0.025 0 0.042" quat="0.984808 0 0.173648 0">
                     <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2004" />
+                    <body name="r_tracking_link_camera0" pos="0.010 0 0" quat="1 0 0 0" />
                   </body>
-                </body>
-                <body name="r_right_finger" pos="0 -0.0125 -0.008" quat="0.997124 0 0 0.0757857">
-                  <inertial pos="0.0357756 -0.0144186 -0.0093882" quat="0.0756997 0.728903 0.0870547 0.674827" mass="0.0361589" diaginertia="3.14922e-05 3.07274e-05 4.97482e-06" />
-                  <joint name="r_right_finger" range="0 0.849849" actuatorfrcrange="-3 3" frictionloss="0.02" axis="0 0 -1" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="right_nail" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="right_tip" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00000" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00001" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00002" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00003" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00004" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00005" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00006" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00007" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00008" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00009" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00010" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00011" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00012" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00013" />
-                  <geom size="0.02057 0.01308 0.00489" pos="0.00258 -0.01357 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.01331 0.02717 0.00489" pos="0.04283 -0.02119 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom size="0.0035 0.02021 0.0075" pos="0.04645 -0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="right_finger_handheld" />
-                  <geom pos="0.032 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <geom pos="0.062 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
-                  <geom pos="0.032 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0.062 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
-                  <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="right_tip_grip_tape" />
-                  <body name="r_right_finger_tag" pos="0.04 -0.0225 0">
-                    <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
-                    <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2005" />
+                  <body name="r_insta_360_x3" pos="-0.0568079 0 -0.0453914" quat="0.984808 0 0.173648 0">
+                    <inertial pos="0.000525667 -0.000152311 0.0574106" quat="0.999996 -0.000818547 -0.00276958 0.000453984" mass="0.138" diaginertia="0.000168046 0.00015128 2.70134e-05" />
+                    <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_screen" />
+                    <geom pos="0 0 -2.77556e-16" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.0980392 0.0980392 0.0980392 1" density="0" mesh="x3_lens" />
+                    <geom quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.34902 0.34902 0.34902 1" density="0" mesh="x3_body" />
+                  </body>
+                  <body name="r_left_finger" pos="0 0.0125 -0.008" quat="0.997124 0 0 -0.0757857">
+                    <inertial pos="0.0357084 0.0143746 -0.00937997" quat="-0.072019 0.729593 -0.0814526 0.675184" mass="0.0362265" diaginertia="3.1619e-05 3.08228e-05 5.01364e-06" />
+                    <joint name="r_left_finger" range="0 0.849849" actuatorfrcrange="-3 3" />
+                    <geom pos="0.062 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="left_tip" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00000" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00001" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00002" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00003" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00004" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00005" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00006" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00007" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00008" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00009" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00010" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00011" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00012" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="left_tip_00013" />
+                    <geom size="0.020575 0.0131 0.00489" pos="0.00247 0.013575 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.01348 0.02721 0.00489" pos="0.04279 0.02102 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.0035 0.02021 0.0075" pos="0.04645 0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="left_finger_handheld" />
+                    <geom pos="0.032 0.0175 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="left_tip_grip_tape" />
+                    <geom pos="0 -0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="left_nail" />
+                    <geom pos="0.032 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <geom pos="0.062 0.0083 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <body name="r_left_finger_tag" pos="0.04 0.0225 0">
+                      <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2004" />
+                    </body>
+                  </body>
+                  <body name="r_right_finger" pos="0 -0.0125 -0.008" quat="0.997124 0 0 0.0757857">
+                    <inertial pos="0.0357756 -0.0144186 -0.0093882" quat="0.0756997 0.728903 0.0870547 0.674827" mass="0.0361589" diaginertia="3.14922e-05 3.07274e-05 4.97482e-06" />
+                    <joint name="r_right_finger" range="0 0.849849" actuatorfrcrange="-3 3" frictionloss="0.02" axis="0 0 -1" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.262745 0.282353 0.301961 1" density="0" mesh="right_nail" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.952941 0.901961 0 1" density="0" mesh="right_tip" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00000" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00001" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00002" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00003" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00004" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00005" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00006" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00007" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00008" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00009" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00010" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00011" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00012" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" rgba="0.952941 0.901961 0 1" mesh="right_tip_00013" />
+                    <geom size="0.02057 0.01308 0.00489" pos="0.00258 -0.01357 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.01331 0.02717 0.00489" pos="0.04283 -0.02119 -0.00489" quat="0.707105 0 0 -0.707108" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom size="0.0035 0.02021 0.0075" pos="0.04645 -0.016 -0.0252" quat="0.696459 0.122241 -0.122241 -0.696462" type="box" rgba="0.952941 0.901961 0 1" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.2 0.2 0.2 1" density="0" mesh="right_finger_handheld" />
+                    <geom pos="0.032 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <geom pos="0.062 -0.0083 -0.01" quat="0.499998 -0.5 0.5 0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_nut_grade_a___b_m3x0_5" />
+                    <geom pos="0.032 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0.062 -0.0175 -0.01" quat="0.499998 0.5 0.5 -0.500002" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.603922 0.647059 0.686275 1" density="0" mesh="hex_socket_countersunk_head_screw_m3x0_5_x_10" />
+                    <geom pos="0 0.0125 0.008" quat="0.707105 0 0 -0.707108" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="right_tip_grip_tape" />
+                    <body name="r_right_finger_tag" pos="0.04 -0.0225 0">
+                      <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" density="0" mesh="apriltag_white" />
+                      <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="1" rgba="0 0 0 1" density="0" mesh="apriltag_2005" />
+                    </body>
                   </body>
                 </body>
               </body>
