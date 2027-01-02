@@ -46,71 +46,63 @@
           <body name="world_link_linear_z">
             <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
             <joint name="gripper_joint_z" type="slide" range="-2 2" damping="0.1" frictionloss="0.1" />
-            <body name="world_link_rotation_x">
-              <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-              <joint name="gripper_joint_rx" range="-31.415 31.415" damping="10.1" frictionloss="0.1" axis="1 0 0" />
-              <body name="world_link_rotation_y">
-                <inertial pos="0 0 0" mass="0.001" diaginertia="1e-09 1e-09 1e-09" />
-                <joint name="gripper_joint_ry" range="-31.415 31.415" damping="10.1" frictionloss="0.1" axis="0 1 0" />
-                <body name="world_link_rotation_z">
-                  <inertial pos="-0.0132006 -0.000150362 -0.0304875" quat="0.456859 0.461444 -0.536658 0.538839" mass="0.0704922" diaginertia="4.70846e-05 3.045e-05 2.63778e-05" />
-                  <joint name="gripper_joint_rz" range="-31.415 31.415" damping="10.1" frictionloss="0.1" />
-                  <body name="camera" pos="0.012100000186202 8.2304896933703e-14 7.5317529990571e-16" quat="0.5 -0.5 0.5 -0.5">
-                    <inertial pos="8.2303831119682e-14 7.5210948588476e-16 0.0023999998137979" mass="0.001" diaginertia="1e-09 1e-09 1e-09" quat="0.5 0.5 -0.5 0.5" />
-                    <geom name="cam_Link" type="mesh" mesh="cam_Link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
-                    <geom name="camera" type="mesh" mesh="camera" group="3" mass="0" rgba="0 0 0 0" />
-                  </body>
-                  <body name="fflan_link" pos="-0.068458597518871 3.1187139188423e-11 -0.080243032368136" quat="1 0 0 0">
-                    <inertial pos="0.042185997518871 -0.00020472813118714 0.0075105723681359" quat="-0.0068932189572603 0.63687290366 0.0077652888253419 0.77089888338584" mass="0.379048" diaginertia="0.000236789 0.000165926 0.00014294" />
-                    <geom name="fflan_link" type="mesh" mesh="fflan_link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
-                    <geom name="flange" type="mesh" mesh="flange" group="3" mass="0" rgba="0 0 0 0" />
-                  </body>
-                  <body name="fleft_link" pos="0.0063388567157136 0.029324249993656 -0.039767699092711" quat="1 0 0 0">
-                    <inertial pos="0.016553172132541 -0.0049240246245393 -0.0022389609072893" quat="-0.6982915799743 0.057698663995924 0.71165757023004 0.051021919253862" mass="0.0468812" diaginertia="2.54178e-05 2.38384e-05 2.42798e-06" />
-                    <joint name="fleft" range="0 1.0611601852126" actuatorfrcrange="-1 1" />
-                    <body name="jiaopil_link">
-                      <inertial pos="0.06342371497188 -0.020435700465841 -4.9309072893064e-06" quat="-0.47806152658125 -0.47792703677093 0.52115427491736 0.52100014017419" mass="0.0100423" diaginertia="3.06603e-06 2.86237e-06 3.63628e-07" />
-                      <geom name="jiaopil_link" type="mesh" mesh="jiaopil_link" group="1" material="genrobot_das_finger_robot_blue" rgba="0.133 0.212 0.458 1" contype="0" conaffinity="0" density="0" />
-                      <geom name="jiaopil_link_beam" type="mesh" mesh="jiaopil_link_beam" group="3" mass="0" rgba="0 0 0 0" />
-                      <geom name="jiaopil_link_tip" type="mesh" mesh="jiaopil_link_tip" group="3" mass="0" rgba="0 0 0 0" />
-                    </body>
-                    <geom name="fleft_link" type="mesh" mesh="fleft_link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
-                    <geom name="fleft_link_pivot" type="mesh" mesh="fleft_link_pivot" group="3" mass="0" rgba="0 0 0 0" />
-                    <geom name="fleft_link_beam" type="mesh" mesh="fleft_link_beam" group="3" mass="0" rgba="0 0 0 0" />
-                    <geom name="fleft_link_tip" type="mesh" mesh="fleft_link_tip" group="3" mass="0" rgba="0 0 0 0" />
-                  </body>
-                  <body name="fright_link" pos="0.0063388567157136 -0.029324250004372 -0.039767699092711" quat="1 0 0 0">
-                    <inertial pos="0.016641088825857 0.0048683041760128 -0.0022271409072893" quat="-0.057567255710825 0.69828170968138 0.050762188172531 0.71169646988468" mass="0.0467284" diaginertia="2.53737e-05 2.38026e-05 2.41921e-06" />
-                    <joint name="fright" range="0 1.0611601852126" actuatorfrcrange="-1 1" axis="0 0 -1" />
-                    <body name="jiaopir_link">
-                      <inertial pos="0.063423571406411 0.020347857893746 -6.7309072893026e-06" quat="0.47806152658125 0.47792703677093 0.52115427491736 0.52100014017419" mass="0.0100423" diaginertia="3.06603e-06 2.86237e-06 3.63628e-07" />
-                      <geom name="jiaopir_link" type="mesh" mesh="jiaopir_link" group="1" material="genrobot_das_finger_robot_blue" rgba="0.133 0.212 0.458 1" contype="0" conaffinity="0" density="0" />
-                      <geom name="jiaopir_link_tip" type="mesh" mesh="jiaopir_link_tip" group="3" mass="0" rgba="0 0 0 0" />
-                      <geom name="jiaopir_link_beam" type="mesh" mesh="jiaopir_link_beam" group="3" mass="0" rgba="0 0 0 0" />
-                    </body>
-                    <geom name="fright_link" type="mesh" mesh="fright_link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
-                    <geom name="fright_link_logo_visual" type="mesh" mesh="fright_link_logo_visual" group="1" material="genrobot_das_finger_robot_white_marking" rgba="0.88 0.875 0.85 1" contype="0" conaffinity="0" density="0" />
-                    <geom name="fright_link_pivot" type="mesh" mesh="fright_link_pivot" group="3" mass="0" rgba="0 0 0 0" />
-                    <geom name="fright_link_beam" type="mesh" mesh="fright_link_beam" group="3" mass="0" rgba="0 0 0 0" />
-                    <geom name="fright_link_tip" type="mesh" mesh="fright_link_tip" group="3" mass="0" rgba="0 0 0 0" />
-                  </body>
-                  <body name="tracking_link_tcp" pos="0.12948451854851 -1.279505107199e-09 -0.039767699092711" quat="1 0 0 0">
-                    <inertial pos="0.000515481451487 -4.3998720494893e-05 -1.0300907289304e-05" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" quat="1 0 0 0" />
-                  </body>
-                  <geom name="base_link_frame_visual" type="mesh" mesh="base_link_frame_visual" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
-                  <geom name="base_link_gray_rubber_visual" type="mesh" mesh="base_link_gray_rubber_visual" group="1" material="genrobot_das_finger_robot_gray" rgba="0.437 0.482 0.510 1" contype="0" conaffinity="0" density="0" />
-                  <geom name="base_link_white_arc_left" type="mesh" mesh="base_link_white_arc_left" group="1" material="genrobot_das_finger_robot_white_marking" rgba="0.88 0.875 0.85 1" contype="0" conaffinity="0" density="0" />
-                  <geom name="base_link_white_arc_right" type="mesh" mesh="base_link_white_arc_right" group="1" material="genrobot_das_finger_robot_white_marking" rgba="0.88 0.875 0.85 1" contype="0" conaffinity="0" density="0" />
-                  <geom name="base_link_motor" type="mesh" mesh="base_link_motor" group="3" mass="0" rgba="0 0 0 0" />
-                  <geom name="base_link_bottom" type="mesh" mesh="base_link_bottom" group="3" mass="0" rgba="0 0 0 0" />
-                  <geom name="base_link_upper" type="mesh" mesh="base_link_upper" group="3" mass="0" rgba="0 0 0 0" />
-                  <geom name="base_link_rear" type="mesh" mesh="base_link_rear" group="3" mass="0" rgba="0 0 0 0" />
-                  <geom name="base_link_bridge" type="mesh" mesh="base_link_bridge" group="3" mass="0" rgba="0 0 0 0" />
-                  <geom name="base_link_camera" type="mesh" mesh="base_link_camera" group="3" mass="0" rgba="0 0 0 0" />
-                  <body name="tracking_link_camera0" pos="0.014 0 0" quat="1 0 0 0" />
-                  <body name="fixture_link" pos="-0.01729134935885668 -3.298744559288025e-06 -0.01994829764589667" />
-                </body>
+            <body name="world_link_rotation_z">
+              <inertial pos="-0.0132006 -0.000150362 -0.0304875" quat="0.456859 0.461444 -0.536658 0.538839" mass="0.0704922" diaginertia="4.70846e-05 3.045e-05 2.63778e-05" />
+              <body name="camera" pos="0.012100000186202 8.2304896933703e-14 7.5317529990571e-16" quat="0.5 -0.5 0.5 -0.5">
+                <inertial pos="8.2303831119682e-14 7.5210948588476e-16 0.0023999998137979" mass="0.001" diaginertia="1e-09 1e-09 1e-09" quat="0.5 0.5 -0.5 0.5" />
+                <geom name="cam_Link" type="mesh" mesh="cam_Link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
+                <geom name="camera" type="mesh" mesh="camera" group="3" mass="0" rgba="0 0 0 0" />
               </body>
+              <body name="fflan_link" pos="-0.068458597518871 3.1187139188423e-11 -0.080243032368136" quat="1 0 0 0">
+                <inertial pos="0.042185997518871 -0.00020472813118714 0.0075105723681359" quat="-0.0068932189572603 0.63687290366 0.0077652888253419 0.77089888338584" mass="0.379048" diaginertia="0.000236789 0.000165926 0.00014294" />
+                <geom name="fflan_link" type="mesh" mesh="fflan_link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
+                <geom name="flange" type="mesh" mesh="flange" group="3" mass="0" rgba="0 0 0 0" />
+              </body>
+              <body name="fleft_link" pos="0.0063388567157136 0.029324249993656 -0.039767699092711" quat="1 0 0 0">
+                <inertial pos="0.016553172132541 -0.0049240246245393 -0.0022389609072893" quat="-0.6982915799743 0.057698663995924 0.71165757023004 0.051021919253862" mass="0.0468812" diaginertia="2.54178e-05 2.38384e-05 2.42798e-06" />
+                <joint name="fleft" range="0 1.0611601852126" actuatorfrcrange="-1 1" />
+                <body name="jiaopil_link">
+                  <inertial pos="0.06342371497188 -0.020435700465841 -4.9309072893064e-06" quat="-0.47806152658125 -0.47792703677093 0.52115427491736 0.52100014017419" mass="0.0100423" diaginertia="3.06603e-06 2.86237e-06 3.63628e-07" />
+                  <geom name="jiaopil_link" type="mesh" mesh="jiaopil_link" group="1" material="genrobot_das_finger_robot_blue" rgba="0.133 0.212 0.458 1" contype="0" conaffinity="0" density="0" />
+                  <geom name="jiaopil_link_beam" type="mesh" mesh="jiaopil_link_beam" group="3" mass="0" rgba="0 0 0 0" />
+                  <geom name="jiaopil_link_tip" type="mesh" mesh="jiaopil_link_tip" group="3" mass="0" rgba="0 0 0 0" />
+                </body>
+                <geom name="fleft_link" type="mesh" mesh="fleft_link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
+                <geom name="fleft_link_pivot" type="mesh" mesh="fleft_link_pivot" group="3" mass="0" rgba="0 0 0 0" />
+                <geom name="fleft_link_beam" type="mesh" mesh="fleft_link_beam" group="3" mass="0" rgba="0 0 0 0" />
+                <geom name="fleft_link_tip" type="mesh" mesh="fleft_link_tip" group="3" mass="0" rgba="0 0 0 0" />
+              </body>
+              <body name="fright_link" pos="0.0063388567157136 -0.029324250004372 -0.039767699092711" quat="1 0 0 0">
+                <inertial pos="0.016641088825857 0.0048683041760128 -0.0022271409072893" quat="-0.057567255710825 0.69828170968138 0.050762188172531 0.71169646988468" mass="0.0467284" diaginertia="2.53737e-05 2.38026e-05 2.41921e-06" />
+                <joint name="fright" range="0 1.0611601852126" actuatorfrcrange="-1 1" axis="0 0 -1" />
+                <body name="jiaopir_link">
+                  <inertial pos="0.063423571406411 0.020347857893746 -6.7309072893026e-06" quat="0.47806152658125 0.47792703677093 0.52115427491736 0.52100014017419" mass="0.0100423" diaginertia="3.06603e-06 2.86237e-06 3.63628e-07" />
+                  <geom name="jiaopir_link" type="mesh" mesh="jiaopir_link" group="1" material="genrobot_das_finger_robot_blue" rgba="0.133 0.212 0.458 1" contype="0" conaffinity="0" density="0" />
+                  <geom name="jiaopir_link_tip" type="mesh" mesh="jiaopir_link_tip" group="3" mass="0" rgba="0 0 0 0" />
+                  <geom name="jiaopir_link_beam" type="mesh" mesh="jiaopir_link_beam" group="3" mass="0" rgba="0 0 0 0" />
+                </body>
+                <geom name="fright_link" type="mesh" mesh="fright_link" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
+                <geom name="fright_link_logo_visual" type="mesh" mesh="fright_link_logo_visual" group="1" material="genrobot_das_finger_robot_white_marking" rgba="0.88 0.875 0.85 1" contype="0" conaffinity="0" density="0" />
+                <geom name="fright_link_pivot" type="mesh" mesh="fright_link_pivot" group="3" mass="0" rgba="0 0 0 0" />
+                <geom name="fright_link_beam" type="mesh" mesh="fright_link_beam" group="3" mass="0" rgba="0 0 0 0" />
+                <geom name="fright_link_tip" type="mesh" mesh="fright_link_tip" group="3" mass="0" rgba="0 0 0 0" />
+              </body>
+              <body name="tracking_link_tcp" pos="0.12948451854851 -1.279505107199e-09 -0.039767699092711" quat="1 0 0 0">
+                <inertial pos="0.000515481451487 -4.3998720494893e-05 -1.0300907289304e-05" mass="1e-06" diaginertia="1e-12 1e-12 1e-12" quat="1 0 0 0" />
+              </body>
+              <geom name="base_link_frame_visual" type="mesh" mesh="base_link_frame_visual" group="1" material="genrobot_das_finger_robot_body" rgba="0.144 0.142 0.142 1" contype="0" conaffinity="0" density="0" />
+              <geom name="base_link_gray_rubber_visual" type="mesh" mesh="base_link_gray_rubber_visual" group="1" material="genrobot_das_finger_robot_gray" rgba="0.437 0.482 0.510 1" contype="0" conaffinity="0" density="0" />
+              <geom name="base_link_white_arc_left" type="mesh" mesh="base_link_white_arc_left" group="1" material="genrobot_das_finger_robot_white_marking" rgba="0.88 0.875 0.85 1" contype="0" conaffinity="0" density="0" />
+              <geom name="base_link_white_arc_right" type="mesh" mesh="base_link_white_arc_right" group="1" material="genrobot_das_finger_robot_white_marking" rgba="0.88 0.875 0.85 1" contype="0" conaffinity="0" density="0" />
+              <geom name="base_link_motor" type="mesh" mesh="base_link_motor" group="3" mass="0" rgba="0 0 0 0" />
+              <geom name="base_link_bottom" type="mesh" mesh="base_link_bottom" group="3" mass="0" rgba="0 0 0 0" />
+              <geom name="base_link_upper" type="mesh" mesh="base_link_upper" group="3" mass="0" rgba="0 0 0 0" />
+              <geom name="base_link_rear" type="mesh" mesh="base_link_rear" group="3" mass="0" rgba="0 0 0 0" />
+              <geom name="base_link_bridge" type="mesh" mesh="base_link_bridge" group="3" mass="0" rgba="0 0 0 0" />
+              <geom name="base_link_camera" type="mesh" mesh="base_link_camera" group="3" mass="0" rgba="0 0 0 0" />
+              <body name="tracking_link_camera0" pos="0.014 0 0" quat="1 0 0 0" />
+              <body name="fixture_link" pos="-0.01729134935885668 -3.298744559288025e-06 -0.01994829764589667" />
+              <joint name="gripper_joint_ball" type="ball" damping="10.1" frictionloss="0.1" armature="0" />
             </body>
           </body>
         </body>
