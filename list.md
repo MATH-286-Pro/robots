@@ -15,6 +15,7 @@ Repository links point to earlier versions of the models. Local files may includ
 | `umi_gripper` | [MuJoCo MJCF](https://github.com/google-deepmind/mujoco_menagerie/tree/main/umi_gripper) · [UMI project](https://umi-gripper.github.io/) · [Repository URDF](https://github.com/MATH-286-Pro/robot_description/blob/fbfbd243f0572c5c1b86f83e43e6d412eb0f2715/urdf/umi_gripper/umi_gripper.urdf) |
 | `specialist_handheld` | [specialist_handheld](https://github.com/specialist-ai/specialist_description/tree/v0.1.0/specialist_description/robots/specialist_handheld) (v0.1.0) |
 | `specialist_robot` | [specialist_robot](https://github.com/specialist-ai/specialist_description/tree/v0.1.0/specialist_description/robots/specialist_actuated) (v0.1.0) |
+| `gripper_xense_robot_el05` | [Xense XTac-UMI G1 MJCF](https://github.com/XenseRobotics-AI/xtac-umi-description/tree/1a01220cd1430b93b71a39f658deca9c457f066d/ros/taccap_slave_description/mjcf) · [MIT](#xense-mit-license) · [Source and third-party notices](#xense-el05-notices) |
 | `gripper_xense_handheld` | [Xense XTac-UMI G1 MJCF](https://github.com/XenseRobotics-AI/xtac-umi-description/tree/1a01220cd1430b93b71a39f658deca9c457f066d/ros/taccap_master_description/mjcf) · [MIT](#xense-mit-license) · [Source and third-party notices](#xense-handheld-notices) |
 
 ## License for spot_arm
@@ -310,9 +311,9 @@ Version Release Date: October 24, 2025
 
 ## Xense XTac-UMI G1
 
-These terms cover the handheld models listed above. Include the applicable licenses and notices when distributing models separately. Paths inside the quoted notices refer to the upstream repositories.
+These terms cover the handheld and EL05 models listed above. Include the applicable licenses and notices when distributing models separately. Paths inside the quoted notices refer to the upstream repositories.
 
-Photon changed the model IDs, resource paths, world orientation and tracking frames. All variants use positive opening angles for both fingers. Single and dual handheld models use three slides and a ball joint per hand, segmented convex collision hulls fitted to the visual meshes, master URDF hinges and coupled fingers with scaled EL05 inertias and approximate servo parameters. Original visual meshes are unchanged.
+Photon changed the model IDs, resource paths, world orientation and tracking frames. All variants use positive opening angles for both fingers. Single and dual handheld models use three slides and a ball joint per hand, segmented convex collision hulls fitted to the visual meshes, master URDF hinges and coupled fingers with scaled EL05 inertias and approximate servo parameters. EL05 uses the same segmented finger and palm design with model-specific offsets and a spherical lens. The motor uses a cylinder and one box for its housing and connectors. The optional flange retains its original collision mesh. Original visual meshes are unchanged.
 
 ### Xense MIT license
 
@@ -343,6 +344,13 @@ Third-party notices for imported source files are kept in
 ros/taccap_slave_description/LICENSES/ and ros/taccap_master_description/LICENSES/.
 ```
 
+### EL05 snapshot reference following the same MIT terms
+
+```text
+Third-party notices for imported source files are kept in
+ros/taccap_description/LICENSES/ and ros/taccap_master_description/LICENSES/.
+```
+
 ### Xense handheld notices
 
 ```text
@@ -371,6 +379,81 @@ meshes under this repository's MIT license.
 - Visual meshes split per material, with colours matching the hardware, and
   the XENSE fingertip silkscreen added.
 - MJCF and USD are generated from the URDFs.
+```
+
+### Xense EL05 notices
+
+```text
+# TacCap G1 slave: source and notices
+
+## Current model (EL05)
+
+The URDF, six visual meshes, collision meshes and physical properties are the
+Xense TacCap G1 slave model release `slave-v2026.10.23` (RobStride EL05), kept in
+`vendor/taccap_slave/source/` with source comments removed.
+[config/upstream.json](config/upstream.json) records the SHA-256 of every
+snapshot file. See [the update workflow](../../docs/UPSTREAM_SLAVE.md).
+
+The meshes derive from the Xense 2026.10.15 TacCap CAD; model version
+2026.10.23 includes the corrected camera COM. The robosuite and XTac-UMI
+license texts remain in the snapshot; `LICENSES/robosuite.txt` remains in this
+package. The RS00 slave is the separate package `taccap_slave_rs00_description`.
+
+## Local changes
+
+- Preserve downstream root frames: bare `taccap_base_link`, mounted
+  `taccap_mount_link`; remove the snapshot's bare virtual flange and rename the
+  mounted flange/joint. Mounted base offset remains +12 mm along Z.
+- Retain 1.1 Nm EL05 effort instead of the snapshot's 4 Nm.
+- Move `taccap_camera_link` 2.75 mm along −Z to the RS00 camera datum (22.7 mm
+  behind the window ring), and `taccap_camera_optical_link` 25.7 mm ahead of it
+  to the outer apex of the lens window.
+- Generate prefixable Xacro; preserve mesh bytes, masses, COMs, full inertia
+  tensors, local geometry transforms, hinge axes, limits and mimic.
+- Visuals use per-material parts cut from the imported meshes, coloured like
+  the hardware, plus the XENSE fingertip silkscreen; the imported mesh files
+  themselves are unchanged.
+- Generate MJCF/USD locally from the adapted URDF. MuJoCo actuator, sensor and
+  contact settings come from `config/mujoco.xml`, including exclusions for
+  internal motor/finger convex-hull overlap.
+
+## Previous model
+
+Earlier releases of this model were a robosuite-derived simulation asset; the
+robosuite MIT notice is retained in `LICENSES/robosuite.txt`.
+```
+
+### Robosuite license for RS00 and EL05
+
+```text
+MIT License
+
+Copyright (c) 2022 Stanford Vision and Learning Lab and UT Robot Perception and Learning Lab
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This software includes the partial implementation of Deepmind Mujoco https://github.com/deepmind/mujoco.
+Deepmind Mujoco is licensed under the Apache License, Version 2.0 (the "License");
+you may not use the files except in compliance with the License.
+
+You may obtain a copy of the License at
+    http://www.apache.org/licenses/LICENSE-2.0
 ```
 
 ### Apache License 2.0
