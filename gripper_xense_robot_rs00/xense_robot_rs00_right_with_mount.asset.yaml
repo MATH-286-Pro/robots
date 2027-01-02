@@ -1,0 +1,5 @@
+id: xense_robot_rs00_right_with_mount
+version: 1
+category: robot
+schema: photon.asset/v3
+model: xense_robot_rs00_right_with_mount.xml

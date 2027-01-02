@@ -1,0 +1,5 @@
+id: xense_robot_rs00_left
+version: 1
+category: robot
+schema: photon.asset/v3
+model: xense_robot_rs00_left.xml

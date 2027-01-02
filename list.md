@@ -17,6 +17,7 @@ Repository links point to earlier versions of the models. Local files may includ
 | `specialist_robot` | [specialist_robot](https://github.com/specialist-ai/specialist_description/tree/v0.1.0/specialist_description/robots/specialist_actuated) (v0.1.0) |
 | `gripper_xense_robot_el05` | [Xense XTac-UMI G1 MJCF](https://github.com/XenseRobotics-AI/xtac-umi-description/tree/1a01220cd1430b93b71a39f658deca9c457f066d/ros/taccap_slave_description/mjcf) · [MIT](#xense-mit-license) · [Source and third-party notices](#xense-el05-notices) |
 | `gripper_xense_handheld` | [Xense XTac-UMI G1 MJCF](https://github.com/XenseRobotics-AI/xtac-umi-description/tree/1a01220cd1430b93b71a39f658deca9c457f066d/ros/taccap_master_description/mjcf) · [MIT](#xense-mit-license) · [Source and third-party notices](#xense-handheld-notices) |
+| `gripper_xense_robot_rs00` | [Xense XTac-UMI G1 MJCF](https://github.com/XenseRobotics-AI/xtac-umi-description/tree/1a01220cd1430b93b71a39f658deca9c457f066d/ros/taccap_slave_rs00_description/mjcf) · [MIT](#xense-mit-license) · [Source and third-party notices](#xense-rs00-notices) |
 
 ## License for spot_arm
 
@@ -311,9 +312,9 @@ Version Release Date: October 24, 2025
 
 ## Xense XTac-UMI G1
 
-These terms cover the handheld and EL05 models listed above. Include the applicable licenses and notices when distributing models separately. Paths inside the quoted notices refer to the upstream repositories.
+These terms cover the handheld, RS00 and EL05 models listed above. Include the applicable licenses and notices when distributing models separately. Paths inside the quoted notices refer to the upstream repositories.
 
-Photon changed the model IDs, resource paths, world orientation and tracking frames. All variants use positive opening angles for both fingers. Single and dual handheld models use three slides and a ball joint per hand, segmented convex collision hulls fitted to the visual meshes, master URDF hinges and coupled fingers with scaled EL05 inertias and approximate servo parameters. EL05 uses the same segmented finger and palm design with model-specific offsets and a spherical lens. The motor uses a cylinder and one box for its housing and connectors. The optional flange retains its original collision mesh. Original visual meshes are unchanged.
+Photon changed the model IDs, resource paths, world orientation and tracking frames. All variants use positive opening angles for both fingers. Single and dual handheld models use three slides and a ball joint per hand, segmented convex collision hulls fitted to the visual meshes, master URDF hinges and coupled fingers with scaled EL05 inertias and approximate servo parameters. RS00 and EL05 use the same segmented finger and palm design with model-specific offsets and a spherical lens. The motor uses a cylinder and one box for its housing and connectors. The optional flange retains its original collision mesh. Original visual meshes are unchanged.
 
 ### Xense MIT license
 
@@ -379,6 +380,45 @@ meshes under this repository's MIT license.
 - Visual meshes split per material, with colours matching the hardware, and
   the XENSE fingertip silkscreen added.
 - MJCF and USD are generated from the URDFs.
+```
+
+### Xense RS00 notices
+
+```text
+# TacCap G1 RS00 slave: source and notices
+
+## Current model (RS00)
+
+The left and right URDFs, per-material visual meshes with the XENSE fingertip
+silkscreen, collision meshes and physical properties are the Xense TacCap G1
+slave model release `slave-v2026.12.05`, kept in
+`vendor/taccap_slave_rs00/source/` with source comments removed. [config/upstream.json](config/upstream.json)
+records the SHA-256 of every snapshot file. See
+[the update workflow](../../docs/UPSTREAM_SLAVE.md).
+
+The geometry of each side is derived from its own RS00 CAD assembly. The right
+slave's masses are weighed (930 g bare), with CAD centres of mass and inertia
+tensors; the left slave's are mirrored from the right. The robosuite and XTac-UMI license texts remain in the snapshot;
+`LICENSES/robosuite.txt` remains in this package.
+
+## Local changes
+
+- Merge the left and right URDF pairs into one prefixable Xacro macro,
+  `taccap_g1_slave_rs00`, selected by `side`; the adapter link and joint are optional (`with_mount`).
+  Mesh paths become `${mesh_root}/<side>/...`.
+- Move `taccap_camera_optical_link` 25.7 mm along the optical axis from
+  `taccap_camera_link` to the outer apex of the lens window.
+- Add a massless `taccap_imu_link` fixed to `taccap_base_link` with a side-specific offset.
+- Preserve mesh bytes, masses, COMs, full inertia tensors, local geometry
+  transforms, hinge axes, limits (3.6 N·m RS00 effort) and mimic.
+- Generate URDF, MJCF and USD locally per side. MuJoCo actuator, sensor and
+  contact settings come from `config/mujoco.xml`, including exclusions for
+  internal motor/finger convex-hull overlap.
+
+## EL05 slave
+
+The RobStride EL05 slave (`slave-v2026.10.23`) remains available unchanged in
+the separate package `taccap_slave_description`; see its own NOTICE.
 ```
 
 ### Xense EL05 notices
